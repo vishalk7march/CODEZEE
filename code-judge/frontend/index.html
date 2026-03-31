@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CODEZEE</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="logo-dot"></span>CODE<span>ZEE</span></div>
+  <nav class="header-nav">
+    <button class="nav-btn active" onclick="showView('problems')">Problems</button>
+    <button class="nav-btn" onclick="showView('submissions')">Submissions</button>
+  </nav>
+  <div class="header-right">
+    <span class="solved-count">Solved: <strong id="solvedCount">0</strong></span>
+    <div class="avatar">U</div>
+  </div>
+</header>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ── Problems View ── -->
+<div id="view-problems" class="workspace">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <input class="sidebar-search" type="text" placeholder="Search problems..." id="searchInput" oninput="filterProblems()" />
+    </div>
+    <div class="sidebar-filters">
+      <button class="filter-pill active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-pill" onclick="setFilter('EASY',this)">Easy</button>
+      <button class="filter-pill" onclick="setFilter('MEDIUM',this)">Medium</button>
+      <button class="filter-pill" onclick="setFilter('HARD',this)">Hard</button>
+    </div>
+    <div class="problem-list" id="problemList"><div class="loading">Loading problems...</div></div>
+  </div>
+
+  <div class="main">
+    <div class="problem-desc-panel" id="problemDescPanel">
+      <div class="placeholder">← Select a problem to begin</div>
+    </div>
+    <div class="editor-section">
+      <div class="editor-toolbar">
+        <select class="lang-select" id="langSelect" onchange="changeLang()">
+          <option value="java">Java</option>
+          <option value="python">Python 3</option>
+          <option value="cpp">C++</option>
+        </select>
+        <span class="file-label" id="fileLabel">Solution.java</span>
+        <button class="reset-btn" onclick="resetCode()">↺ Reset</button>
+      </div>
+      <textarea class="code-editor" id="codeEditor" spellcheck="false" onkeydown="handleTab(event)"
+                placeholder="Select a problem from the sidebar to load starter code..."></textarea>
+      <div class="output-section">
+        <div class="test-tab-bar" id="testTabBar"></div>
+        <div class="output-body" id="outputBody"><div class="hint">Run your code to see results here.</div></div>
+        <div class="stats-bar" id="statsBar" style="display:none;"></div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn btn-run" onclick="runCode()" id="btnRun">▶ Run Code</button>
+      <button class="btn btn-submit" onclick="submitCode()" id="btnSubmit">Submit</button>
+      <div class="status-pill" id="statusPill">Ready</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Submissions View ── -->
+<div id="view-submissions" class="submissions-view" style="display:none;">
+  <h2 style="padding:24px 24px 0;font-size:18px;font-weight:600;">My Submissions</h2>
+  <div class="sub-table-wrap">
+    <table class="sub-table" id="subTable">
+      <thead>
+        <tr><th>#</th><th>Problem</th><th>Status</th><th>Language</th><th>Runtime</th><th>Memory</th><th>Submitted</th></tr>
+      </thead>
+      <tbody id="subTableBody"><tr><td colspan="7" style="text-align:center;color:var(--text3);padding:24px;">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
